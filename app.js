@@ -19,7 +19,6 @@ const SPECIES = [
   { id: "great_horned_owl", name: "Great Horned Owl", sci: "Bubo virginianus", wiki: "Great_horned_owl", emoji: "🦉", tier: 2, cool: true, active: "night", eats: ["opossum", "skunk", "cottontail", "woodrat", "gopher", "rattlesnake", "ground_squirrel", "bat"], fact: "Silent nocturnal raptor with serrated wing feathers, massive talon grip force, and almost no sense of smell (allowing it to hunt skunks)." },
   { id: "barn_owl", name: "Barn Owl", sci: "Tyto alba", wiki: "Barn_owl", emoji: "🦉", tier: 2, active: "night", eats: ["woodrat", "gopher", "ground_squirrel", "cottontail"], fact: "Heart-faced nocturnal hunter that uses asymmetrical ears to pinpoint gophers and woodrats in total darkness." },
   { id: "red_tailed_hawk", name: "Red-tailed Hawk", sci: "Buteo jamaicensis", wiki: "Red-tailed_hawk", emoji: "🦅", tier: 2, active: "day", eats: ["ground_squirrel", "gopher", "cottontail", "gopher_snake", "fence_lizard"], fact: "Daytime soaring raptor scanning Riley's grassy hillsides with eyesight 8 times sharper than a human's." },
-
   // TIER 3
   { id: "opossum", name: "Virginia Opossum", sci: "Didelphis virginiana", wiki: "Virginia_opossum", emoji: "🐀", tier: 3, cool: true, invasive: true, active: "night", eats: ["snails", "beetles", "rattlesnake", "treefrog", "toyon", "oak", "elderberry", "prickly_pear"], fact: "North America's only marsupial (introduced to CA ~1910). Strictly nocturnal, packing 50 teeth and venom-neutralizing blood peptides." },
   { id: "raccoon", name: "Northern Raccoon", sci: "Procyon lotor", wiki: "Raccoon", emoji: "🦝", tier: 3, active: "night", eats: ["treefrog", "spadefoot", "snails", "beetles", "oak", "toyon", "elderberry"], fact: "Nocturnal forager using dexterous front paws along Riley's creeks for amphibians, acorns, and berries." },
@@ -85,6 +84,7 @@ const SPECIES = [
   { id: "arundo", name: "Giant Reed (Arundo)", sci: "Arundo donax", wiki: "Arundo_donax", emoji: "🎋", tier: 5, invasive: true, active: "both", eats: [], fact: "Bamboo-like invasive grass that chokes creek beds, consumes huge amounts of water, and displaces native willows." },
   { id: "tree_tobacco", name: "Tree Tobacco", sci: "Nicotiana glauca", wiki: "Nicotiana_glauca", emoji: "🌿", tier: 5, invasive: true, active: "both", eats: [], fact: "Non-native South American shrub with yellow tubular flowers that invades disturbed canyon soils." },
   { id: "artichoke_thistle", name: "Artichoke Thistle", sci: "Cynara cardunculus", wiki: "Cynara_cardunculus", emoji: "🪻", tier: 5, invasive: true, active: "both", eats: [], fact: "Spiny invasive weed aggressively targeted by OC Parks restoration crews across Riley's grasslands." },
+
   // TIER 6 — DECOMPOSERS, FUNGI & MICROBES
   { id: "vulture", name: "Turkey Vulture", sci: "Cathartes aura", wiki: "Turkey_vulture", emoji: "🦅", tier: 6, active: "day", eats: ["mule_deer", "coyote", "opossum", "cottontail", "skunk"], fact: "Daytime soaring sanitation crew; locates carrion by smell and neutralizes pathogens in its stomach." },
   { id: "earthworm", name: "Earthworms & Pillbugs", sci: "Lumbricina / Armadillidiidae", wiki: "Earthworm", emoji: "🪱", tier: 6, active: "night", eats: ["oak", "sycamore", "cottonwood", "willow", "needlegrass"], fact: "Shred fallen oak, sycamore, and cottonwood leaves into rich organic humus." },
@@ -103,6 +103,7 @@ const SPECIES = [
   { id: "toxoplasma", name: "Toxoplasma gondii", sci: "Toxoplasma gondii", wiki: "Toxoplasma_gondii", emoji: "🦠", side: "right", invasive: true, active: "both", hosts: ["bobcat", "mountain_lion", "woodrat", "opossum"], fact: "Single-celled parasite spread through feline feces that alters rodent behavior." },
   { id: "tapeworm", name: "Tapeworms & Roundworms", sci: "Cestoda / Nematoda", wiki: "Cestoda", emoji: "🪱", side: "right", active: "both", hosts: ["coyote", "bobcat", "mountain_lion", "raccoon", "cottontail", "skunk"], fact: "Internal intestinal parasites transmitted up the food chain when predators eat prey." }
 ];
+
 const speciesMap = new Map(SPECIES.map(s => [s.id, s]));
 let selectedId = null;
 let currentFilter = "all";
@@ -147,7 +148,7 @@ function createCard(sp) {
 async function fetchWikiThumb(sp) {
   if (!sp.wiki) return;
   try {
-    const api = "https://wikipedia.org" + encodeURIComponent(sp.wiki);
+    const api = "https://" + "en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=thumbnail&pithumbsize=200&redirects=1&origin=*&titles=" + encodeURIComponent(sp.wiki);
     const res = await fetch(api);
     if (!res.ok) return;
     const data = await res.json();
@@ -222,7 +223,7 @@ function updateInfoPanel(sp, predators = [], prey = [], parasiteLinks = []) {
   const wikiLink = document.getElementById("panel-wiki");
   if (wikiLink) {
     if (sp.wiki) {
-      wikiLink.href = "https://wikipedia.org" + encodeURIComponent(sp.wiki);
+      wikiLink.href = "https://" + "en.wikipedia.org/wiki/" + encodeURIComponent(sp.wiki);
       wikiLink.style.display = "inline-block";
     } else {
       wikiLink.style.display = "none";
@@ -250,7 +251,7 @@ function drawLines() {
   const x1 = r1.left - wrapRect.left + r1.width / 2;
   const y1 = r1.top - wrapRect.top + r1.height / 2;
   const { predators, prey, parasiteLinks } = getRelations(selectedId);
-  const svgNS = "http://w3.org";
+  const svgNS = "http://" + "www.w3.org/2000/svg";
 
   const connect = (ids, color, dashed) => {
     ids.forEach(tid => {
