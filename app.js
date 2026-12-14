@@ -95,8 +95,8 @@ function createCard(sp) {
   el.className = `node-card ${sp.cool ? "cool" : ""} ${sp.invasive ? "invasive" : ""}`;
   el.id = `card-${sp.id}`;
   el.dataset.id = sp.id;
-  let badges = (sp.cool ? `<span class="badge badge-cool">★ Standout</span>` : "") +
-               (sp.invasive ? `<span class="badge badge-invasive">⚠ Invasive</span>` : "");
+  const badges = (sp.cool ? `<span class="badge badge-cool">★ Standout</span>` : "") +
+                 (sp.invasive ? `<span class="badge badge-invasive">⚠ Invasive</span>` : "");
   el.innerHTML = `<div class="thumb-wrap" id="thumb-${sp.id}">${sp.emoji}</div><div><div class="node-name">${sp.name}</div><div class="node-sci">${sp.sci}</div>${badges ? `<div class="badges">${badges}</div>` : ""}</div>`;
   el.addEventListener("click", () => selectSpecies(sp.id));
   return el;
@@ -105,14 +105,21 @@ function createCard(sp) {
 async function fetchWikiThumb(sp) {
   if (!sp.wiki) return;
   try {
-    const res = await fetch(`https://wikipedia.org{encodeURIComponent(sp.wiki)}`);
+    const api = "https://" + "en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=thumbnail&pithumbsize=200&redirects=1&origin=*&titles=" + encodeURIComponent(sp.wiki);
+    const res = await fetch(api);
     if (!res.ok) return;
     const data = await res.json();
-    if (data.thumbnail?.source) {
-      sp.imgUrl = data.thumbnail.source;
-      const thumbEl = document.getElementById(`thumb-${sp.id}`);
+    const pages = data.query && data.query.pages;
+    if (!pages) return;
+    const page = Object.values(pages)[0];
+    if (page && page.thumbnail && page.thumbnail.source) {
+      sp.imgUrl = page.thumbnail.source;
+      const thumbEl = document.getElementById("thumb-" + sp.id);
       if (thumbEl) thumbEl.innerHTML = `<img src="${sp.imgUrl}" alt="${sp.name}" loading="lazy" />`;
-      if (selectedId === sp.id) updateInfoPanel(sp, ...Object.values(getRelations(sp.id)));
+      if (selectedId === sp.id) {
+        const rel = getRelations(sp.id);
+        updateInfoPanel(sp, rel.predators, rel.prey, rel.parasiteLinks);
+      }
     }
   } catch (e) {}
 }
@@ -123,8 +130,8 @@ function getRelations(id) {
   const prey = sp.eats ? [...sp.eats] : [];
   const parasiteLinks = sp.hosts ? [...sp.hosts] : [];
   SPECIES.forEach(other => {
-    if (other.eats?.includes(id)) predators.push(other.id);
-    if (other.hosts?.includes(id)) parasiteLinks.push(other.id);
+    if (other.eats && other.eats.includes(id)) predators.push(other.id);
+    if (other.hosts && other.hosts.includes(id)) parasiteLinks.push(other.id);
   });
   return { predators, prey, parasiteLinks };
 }
@@ -176,21 +183,22 @@ function drawLines() {
   svg.innerHTML = "";
   if (!selectedId) return;
 
-  const selCard = document.getElementById(`card-${selectedId}`);
+  const selCard = document.getElementById("card-" + selectedId);
   if (!selCard) return;
   const r1 = selCard.getBoundingClientRect();
   const x1 = r1.left - wrapRect.left + r1.width / 2;
   const y1 = r1.top - wrapRect.top + r1.height / 2;
   const { predators, prey, parasiteLinks } = getRelations(selectedId);
+  const svgNS = "http://" + "www.w3.org/2000/svg";
 
   const connect = (ids, color, dashed) => {
     ids.forEach(tid => {
-      const tCard = document.getElementById(`card-${tid}`);
+      const tCard = document.getElementById("card-" + tid);
       if (!tCard) return;
       const r2 = tCard.getBoundingClientRect();
       const x2 = r2.left - wrapRect.left + r2.width / 2;
       const y2 = r2.top - wrapRect.top + r2.height / 2;
-      const path = document.createElementNS("http://w3.org", "path");
+      const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", `M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`);
       path.setAttribute("stroke", color);
       path.setAttribute("stroke-width", "2.5");
@@ -222,10 +230,10 @@ document.getElementById("btn-reset").addEventListener("click", clearSelection);
 document.getElementById("close-panel").addEventListener("click", clearSelection);
 
 ["all", "cool", "invasive"].forEach(type => {
-  document.getElementById(`btn-${type}`).addEventListener("click", () => {
+  document.getElementById("btn-" + type).addEventListener("click", () => {
     currentFilter = type;
     document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active", "active-cool", "active-invasive"));
-    document.getElementById(`btn-${type}`).classList.add(type === "all" ? "active" : `active-${type}`);
+    document.getElementById("btn-" + type).classList.add(type === "all" ? "active" : "active-" + type);
     selectedId ? clearSelection() : applyFilter();
   });
 });
