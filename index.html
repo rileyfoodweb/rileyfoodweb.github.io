@@ -12,11 +12,13 @@
 <header>
   <div>
     <h1>Thomas F. Riley Wilderness Park — Ecosystem Food Web</h1>
-    <p>Coto de Caza, CA • Click any organism to trace predators, prey, hosts & parasites</p>
+    <p>Coto de Caza, CA • Click any organism to trace predators, prey, hosts &amp; parasites</p>
   </div>
   <div class="controls">
     <input type="search" id="search-input" placeholder="Search species..." />
     <button id="btn-all" class="active">All Species</button>
+    <button id="btn-day">☀️ Day</button>
+    <button id="btn-night">🌙 Night</button>
     <button id="btn-cool">★ Standout</button>
     <button id="btn-invasive">⚠ Invasive</button>
     <button id="btn-reset">Clear</button>
@@ -36,20 +38,25 @@
   <svg id="lines-svg"></svg>
   <div class="grid-layout">
     <aside class="side-column">
-      <div class="side-title">Ectoparasites & Parasitoids</div>
-      <div class="side-sub">External & nest parasites</div>
+      <div class="side-title">Ectoparasites &amp; Parasitoids</div>
+      <div class="side-sub">External &amp; nest parasites</div>
       <div class="side-list" id="left-parasites"></div>
     </aside>
 
     <section class="tiers-column" id="tiers-container"></section>
 
     <aside class="side-column">
-      <div class="side-title">Endoparasites & Parasitic Flora</div>
-      <div class="side-sub">Internal & plant parasites</div>
+      <div class="side-title">Endoparasites &amp; Parasitic Flora</div>
+      <div class="side-sub">Internal &amp; plant parasites</div>
       <div class="side-list" id="right-parasites"></div>
     </aside>
   </div>
 </main>
+
+<footer class="park-footer">
+  <p><strong>Thomas F. Riley Wilderness Park</strong> • 30952 Oso Pkwy, Coto de Caza, CA (OC Parks)</p>
+  <p class="footer-note">Trail Tip: Stay on marked trails to protect coastal sage scrub, keep dogs leashed, and avoid rodenticides at home so owls, hawks, and bobcats stay safe. Wildlife photos &amp; articles via Wikimedia Commons / Wikipedia.</p>
+</footer>
 
 <div id="info-panel">
   <button class="close-btn" id="close-panel">✕</button>
@@ -63,6 +70,7 @@
   </div>
   <p class="panel-fact" id="panel-fact"></p>
   <div class="panel-links" id="panel-links"></div>
+  <a id="panel-wiki" class="wiki-btn" href="#" target="_blank" rel="noopener noreferrer">Read full article on Wikipedia →</a>
 </div>
 
 <script src="app.js"></script>
