@@ -266,3 +266,38 @@ button.active-cool { background: #f59e0b; color: #0f172a; border-color: #f59e0b;
     padding: 14px;
   }
 }
+/* Day/Night Active Buttons, Wikipedia Link & Footer */
+button.active-day { background: #eab308; color: #0f172a; border-color: #eab308; }
+button.active-night { background: #6366f1; color: #ffffff; border-color: #6366f1; }
+
+.wiki-btn {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.wiki-btn:hover {
+  text-decoration: underline;
+}
+
+.park-footer {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px 18px 90px;
+  border-top: 1px solid #334155;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.park-footer .footer-note {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 6px;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
