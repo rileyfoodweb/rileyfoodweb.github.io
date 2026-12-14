@@ -9,50 +9,53 @@ const TIERS = [
 
 const SPECIES = [
   // TIER 1
-  { id: "mountain_lion", name: "Mountain Lion", sci: "Puma concolor", wiki: "Cougar", emoji: "🐆", tier: 1, cool: true, active: "night", eats: ["mule_deer", "coyote", "opossum", "raccoon"], fact: "Elusive nocturnal apex predator of the Santa Ana foothills; capable of leaping 15 ft vertically and hunting primarily mule deer." },
+  { id: "mountain_lion", name: "Mountain Lion", sci: "Puma concolor", wiki: "Cougar", emoji: "🐆", tier: 1, cool: true, active: "night", eats: ["mule_deer", "coyote", "opossum", "raccoon", "skunk"], fact: "Elusive nocturnal apex predator of the Santa Ana foothills; capable of leaping 15 ft vertically and hunting primarily mule deer." },
   { id: "humans", name: "Humans (Community)", sci: "Homo sapiens", wiki: "Human", emoji: "🥾", tier: 1, active: "day", eats: [], fact: "Daytime hikers and OC Parks rangers protect trails, while nearby Coto de Caza roads, rodenticides, and pet food impact wildlife across tiers." },
 
   // TIER 2
-  { id: "coyote", name: "Coyote", sci: "Canis latrans", wiki: "Coyote", emoji: "🐺", tier: 2, active: "both", eats: ["opossum", "cottontail", "ground_squirrel", "rattlesnake", "red_diamond", "quail", "toyon", "elderberry", "prickly_pear"], fact: "Adaptable canyon predator active at dawn, dusk, and night; keeps rodent and rabbit populations balanced." },
-  { id: "bobcat", name: "Bobcat", sci: "Lynx rufus", wiki: "Bobcat", emoji: "🐈", tier: 2, active: "night", eats: ["cottontail", "ground_squirrel", "woodrat", "quail", "opossum"], fact: "Stealthy solitary feline patrolling Riley's oak woodlands and coastal sage scrub from dusk through dawn." },
-  { id: "gray_fox", name: "Gray Fox", sci: "Urocyon cinereoargenteus", wiki: "Gray_fox", emoji: "🦊", tier: 2, active: "night", eats: ["cottontail", "woodrat", "beetles", "toyon", "oak", "elderberry", "lemonade_berry"], fact: "Nocturnal canine that climbs coast live oaks using semi-retractable claws to escape coyotes or reach berries." },
-  { id: "great_horned_owl", name: "Great Horned Owl", sci: "Bubo virginianus", wiki: "Great_horned_owl", emoji: "🦉", tier: 2, cool: true, active: "night", eats: ["opossum", "cottontail", "woodrat", "rattlesnake", "ground_squirrel", "bat"], fact: "Silent nocturnal raptor with serrated wing feathers and massive talon grip force." },
-  { id: "barn_owl", name: "Barn Owl", sci: "Tyto alba", wiki: "Barn_owl", emoji: "🦉", tier: 2, active: "night", eats: ["woodrat", "ground_squirrel", "cottontail"], fact: "Heart-faced nocturnal hunter that uses asymmetrical ears to pinpoint rodents in total darkness." },
-  { id: "red_tailed_hawk", name: "Red-tailed Hawk", sci: "Buteo jamaicensis", wiki: "Red-tailed_hawk", emoji: "🦅", tier: 2, active: "day", eats: ["ground_squirrel", "cottontail", "gopher_snake", "fence_lizard"], fact: "Daytime soaring raptor scanning Riley's grassy hillsides with eyesight 8 times sharper than a human's." },
+  { id: "coyote", name: "Coyote", sci: "Canis latrans", wiki: "Coyote", emoji: "🐺", tier: 2, active: "both", eats: ["opossum", "cottontail", "ground_squirrel", "gopher", "rattlesnake", "red_diamond", "quail", "toyon", "elderberry", "prickly_pear"], fact: "Adaptable canyon predator active at dawn, dusk, and night; keeps rodent and rabbit populations balanced." },
+  { id: "bobcat", name: "Bobcat", sci: "Lynx rufus", wiki: "Bobcat", emoji: "🐈", tier: 2, active: "night", eats: ["cottontail", "ground_squirrel", "gopher", "woodrat", "quail", "opossum"], fact: "Stealthy solitary feline patrolling Riley's oak woodlands and coastal sage scrub from dusk through dawn." },
+  { id: "gray_fox", name: "Gray Fox", sci: "Urocyon cinereoargenteus", wiki: "Gray_fox", emoji: "🦊", tier: 2, active: "night", eats: ["cottontail", "woodrat", "gopher", "beetles", "toyon", "oak", "elderberry", "lemonade_berry"], fact: "Nocturnal canine that climbs coast live oaks using semi-retractable claws to escape coyotes or reach berries." },
+  { id: "great_horned_owl", name: "Great Horned Owl", sci: "Bubo virginianus", wiki: "Great_horned_owl", emoji: "🦉", tier: 2, cool: true, active: "night", eats: ["opossum", "skunk", "cottontail", "woodrat", "gopher", "rattlesnake", "ground_squirrel", "bat"], fact: "Silent nocturnal raptor with serrated wing feathers, massive talon grip force, and almost no sense of smell (allowing it to hunt skunks)." },
+  { id: "barn_owl", name: "Barn Owl", sci: "Tyto alba", wiki: "Barn_owl", emoji: "🦉", tier: 2, active: "night", eats: ["woodrat", "gopher", "ground_squirrel", "cottontail"], fact: "Heart-faced nocturnal hunter that uses asymmetrical ears to pinpoint gophers and woodrats in total darkness." },
+  { id: "red_tailed_hawk", name: "Red-tailed Hawk", sci: "Buteo jamaicensis", wiki: "Red-tailed_hawk", emoji: "🦅", tier: 2, active: "day", eats: ["ground_squirrel", "gopher", "cottontail", "gopher_snake", "fence_lizard"], fact: "Daytime soaring raptor scanning Riley's grassy hillsides with eyesight 8 times sharper than a human's." },
 
   // TIER 3
   { id: "opossum", name: "Virginia Opossum", sci: "Didelphis virginiana", wiki: "Virginia_opossum", emoji: "🐀", tier: 3, cool: true, invasive: true, active: "night", eats: ["snails", "beetles", "rattlesnake", "treefrog", "toyon", "oak", "elderberry", "prickly_pear"], fact: "North America's only marsupial (introduced to CA ~1910). Strictly nocturnal, packing 50 teeth and venom-neutralizing blood peptides." },
-  { id: "raccoon", name: "Northern Raccoon", sci: "Procyon lotor", wiki: "Raccoon", emoji: "🦝", tier: 3, active: "night", eats: ["treefrog", "snails", "beetles", "oak", "toyon", "elderberry"], fact: "Nocturnal forager using dexterous front paws along Riley's creeks for amphibians, acorns, and berries." },
-  { id: "rattlesnake", name: "S. Pacific Rattlesnake", sci: "Crotalus helleri", wiki: "Crotalus_helleri", emoji: "🐍", tier: 3, cool: true, active: "both", eats: ["ground_squirrel", "woodrat", "cottontail", "fence_lizard"], fact: "Venomous pit viper that basks by day in spring and hunts warm-blooded rodents at night in summer using heat-sensing facial pits." },
+  { id: "raccoon", name: "Northern Raccoon", sci: "Procyon lotor", wiki: "Raccoon", emoji: "🦝", tier: 3, active: "night", eats: ["treefrog", "spadefoot", "snails", "beetles", "oak", "toyon", "elderberry"], fact: "Nocturnal forager using dexterous front paws along Riley's creeks for amphibians, acorns, and berries." },
+  { id: "skunk", name: "Striped Skunk", sci: "Mephitis mephitis", wiki: "Striped_skunk", emoji: "🦨", tier: 3, active: "night", eats: ["beetles", "harvester_ant", "snails", "gopher", "elderberry", "prickly_pear"], fact: "Nocturnal omnivore that digs up grubs and yellowjacket nests, defending itself with directional thiol spray." },
+  { id: "rattlesnake", name: "S. Pacific Rattlesnake", sci: "Crotalus helleri", wiki: "Crotalus_helleri", emoji: "🐍", tier: 3, cool: true, active: "both", eats: ["ground_squirrel", "gopher", "woodrat", "cottontail", "fence_lizard"], fact: "Venomous pit viper that basks by day in spring and hunts warm-blooded rodents at night in summer using heat-sensing facial pits." },
   { id: "red_diamond", name: "Red Diamond Rattlesnake", sci: "Crotalus ruber", wiki: "Crotalus_ruber", emoji: "🐍", tier: 3, cool: true, active: "both", eats: ["ground_squirrel", "cottontail", "woodrat", "fence_lizard"], fact: "Docile, reddish-brick rattlesnake native to coastal sage scrub and prickly pear thickets." },
   { id: "kingsnake", name: "California Kingsnake", sci: "Lampropeltis californiae", wiki: "California_kingsnake", emoji: "🐍", tier: 3, active: "day", eats: ["rattlesnake", "red_diamond", "gopher_snake", "fence_lizard", "woodrat"], fact: "Daytime constrictor naturally immune to rattlesnake venom—famous for eating rattlesnakes whole." },
-  { id: "gopher_snake", name: "San Diego Gopher Snake", sci: "Pituophis catenifer", wiki: "Pituophis_catenifer", emoji: "🐍", tier: 3, active: "day", eats: ["ground_squirrel", "woodrat", "quail"], fact: "Daytime burrow-hunter that mimics a rattlesnake by flattening its head and hissing loudly when threatened." },
+  { id: "gopher_snake", name: "San Diego Gopher Snake", sci: "Pituophis catenifer", wiki: "Pituophis_catenifer", emoji: "🐍", tier: 3, active: "day", eats: ["gopher", "ground_squirrel", "woodrat", "quail"], fact: "Daytime burrow-hunter that mimics a rattlesnake by flattening its head and hissing loudly when threatened." },
   { id: "roadrunner", name: "Greater Roadrunner", sci: "Geococcyx californianus", wiki: "Greater_roadrunner", emoji: "🐦", tier: 3, active: "day", eats: ["fence_lizard", "horned_lizard", "rattlesnake", "beetles"], fact: "Diurnal sprint-hunting cuckoo capable of running 20 mph along sunny trails and killing small rattlesnakes." },
   { id: "horned_lizard", name: "Coast Horned Lizard", sci: "Phrynosoma blainvillii", wiki: "Blainville's_horned_lizard", emoji: "🦎", tier: 3, cool: true, active: "day", eats: ["harvester_ant", "beetles"], fact: "Sun-loving camouflaged 'horny toad' that eats native harvester ants and can squirt blood from its eyes." },
   { id: "fence_lizard", name: "Western Fence Lizard", sci: "Sceloporus occidentalis", wiki: "Western_fence_lizard", emoji: "🦎", tier: 3, active: "day", eats: ["beetles", "harvester_ant", "spiders", "tick"], fact: "Daytime 'blue-belly' lizard; a protein in its blood kills Lyme disease bacteria inside feeding ticks." },
   { id: "bat", name: "Mexican Free-tailed Bat", sci: "Tadarida brasiliensis", wiki: "Mexican_free-tailed_bat", emoji: "🦇", tier: 3, cool: true, active: "night", eats: ["mosquito", "beetles"], fact: "Nocturnal aerial insectivore emerging at dusk to eat hundreds of mosquitoes and moths per hour." },
   { id: "newt", name: "Coast Range Newt", sci: "Taricha torosa", wiki: "Coast_Range_newt", emoji: "🦎", tier: 3, cool: true, active: "both", eats: ["snails", "beetles", "earthworm"], fact: "Secretes potent tetrodotoxin through its skin and flashes a bright orange belly when threatened." },
   { id: "treefrog", name: "Baja CA Treefrog", sci: "Pseudacris hypochondriaca", wiki: "Baja_California_treefrog", emoji: "🐸", tier: 3, active: "night", eats: ["beetles", "spiders", "mosquito"], fact: "Produces the classic 'ribbit' chorus around Riley's creeks at night after winter rains." },
-
+  { id: "spadefoot", name: "Western Spadefoot Toad", sci: "Spea hammondii", wiki: "Western_spadefoot_toad", emoji: "🐸", tier: 3, cool: true, active: "night", eats: ["beetles", "harvester_ant", "earthworm", "snails"], fact: "Uses black keratin 'spades' on its hind feet to dig underground burrows, emerging only during heavy winter rains to breed in vernal pools." },
   // TIER 4
   { id: "mule_deer", name: "California Mule Deer", sci: "Odocoileus hemionus", wiki: "Mule_deer", emoji: "🦌", tier: 4, active: "both", eats: ["oak", "sagebrush", "buckwheat", "toyon", "needlegrass", "willow", "laurel_sumac", "lemonade_berry", "poison_oak"], fact: "Most active at dawn and dusk; browses on native shrubs, acorns, willow shoots, and poison oak leaves." },
   { id: "cottontail", name: "Desert Cottontail", sci: "Sylvilagus audubonii", wiki: "Desert_cottontail", emoji: "🐇", tier: 4, active: "both", eats: ["needlegrass", "sagebrush", "buckwheat", "mustard", "monkeyflower", "poppy"], fact: "Forages in early morning and late afternoon near dense coastal sage scrub and prickly pear." },
   { id: "ground_squirrel", name: "CA Ground Squirrel", sci: "Otospermophilus beecheyi", wiki: "California_ground_squirrel", emoji: "🐿️", tier: 4, active: "day", eats: ["oak", "walnut", "needlegrass", "buckwheat", "toyon", "prickly_pear", "poppy"], fact: "Daytime burrower that chews shed rattlesnake skin and smears it on its fur to mask its scent." },
   { id: "fox_squirrel", name: "Eastern Fox Squirrel", sci: "Sciurus niger", wiki: "Fox_squirrel", emoji: "🐿️", tier: 4, invasive: true, active: "day", eats: ["oak", "walnut", "sycamore", "toyon", "elderberry"], fact: "Diurnal introduced tree squirrel that outcompetes native Western gray squirrels for acorns and walnuts." },
+  { id: "gopher", name: "Botta's Pocket Gopher", sci: "Thomomys bottae", wiki: "Botta's_pocket_gopher", emoji: "🐹", tier: 4, active: "both", eats: ["needlegrass", "poppy", "monkeyflower", "mustard"], fact: "Subterranean herbivore using fur-lined cheek pouches to haul roots and bulbs; its tunnels aerate hillside soil." },
   { id: "woodrat", name: "Big-eared Woodrat", sci: "Neotoma macrotis", wiki: "Big-eared_woodrat", emoji: "🐭", tier: 4, active: "night", eats: ["oak", "walnut", "toyon", "sagebrush", "laurel_sumac", "prickly_pear", "poison_oak"], fact: "Nocturnal builder of large multi-chambered stick lodges under coast live oaks and prickly pear." },
   { id: "quail", name: "California Quail", sci: "Callipepla californica", wiki: "California_quail", emoji: "🐦", tier: 4, active: "day", eats: ["buckwheat", "needlegrass", "oak", "beetles", "poppy", "elderberry", "lemonade_berry"], fact: "Daytime state bird traveling in social coveys along brushy trails eating seeds and berries." },
+  { id: "scrub_jay", name: "California Scrub-Jay", sci: "Aphelocoma californica", wiki: "California_scrub_jay", emoji: "🐦", tier: 4, active: "day", eats: ["oak", "walnut", "elderberry", "toyon", "beetles", "spiders"], fact: "Intelligent daytime corvid that buries thousands of Coast Live Oak acorns each fall, planting future oak trees." },
   { id: "acorn_woodpecker", name: "Acorn Woodpecker", sci: "Melanerpes formicivorus", wiki: "Acorn_woodpecker", emoji: "🐦", tier: 4, cool: true, active: "day", eats: ["oak", "sycamore", "beetles"], fact: "Diurnal social bird that drills thousands of holes in dead sycamore trunks to store acorns." },
   { id: "cactus_wren", name: "Coastal Cactus Wren", sci: "Campylorhynchus brunneicapillus", wiki: "Cactus_wren", emoji: "🐦", tier: 4, cool: true, active: "day", eats: ["prickly_pear", "beetles", "harvester_ant", "spiders"], fact: "Imperiled coastal sage scrub specialist that builds football-shaped nests safely inside thorny prickly pear cacti." },
   { id: "gnatcatcher", name: "California Gnatcatcher", sci: "Polioptila californica", wiki: "California_gnatcatcher", emoji: "🐦", tier: 4, cool: true, active: "day", eats: ["sagebrush", "buckwheat", "white_sage", "beetles", "spiders"], fact: "Threatened tiny blue-gray songbird with a kitten-like 'mew' call that depends entirely on coastal sage scrub." },
   { id: "hummingbird", name: "Anna's Hummingbird", sci: "Calypte anna", wiki: "Anna's_hummingbird", emoji: "🐦", tier: 4, cool: true, active: "day", eats: ["monkeyflower", "fuchsia", "black_sage", "white_sage", "beetles"], fact: "Daytime pollinator drawn to red and orange tubular blooms like California fuchsia and monkeyflower." },
   { id: "monarch", name: "Monarch Butterfly", sci: "Danaus plexippus", wiki: "Monarch_butterfly", emoji: "🦋", tier: 4, cool: true, active: "day", eats: ["milkweed", "buckwheat", "white_sage", "black_sage", "willow"], fact: "Daytime pollinator supported by Riley's butterfly gardens; caterpillars eat toxic milkweed for defense." },
-  { id: "tarantula_hawk", name: "Tarantula Hawk Wasp", sci: "Pepsis spp.", wiki: "Tarantula_hawk", emoji: "🐝", tier: 4, cool: true, active: "day", eats: ["milkweed", "buckwheat", "white_sage", "spiders"], fact: "Daytime nectar-feeder whose females paralyze tarantulas as living hosts for their larvae." },
+  { id: "tarantula_hawk", name: "Tarantula Hawk Wasp", sci: "Pepsis spp.", wiki: "Tarantula_hawk", emoji: "🐝", tier: 4, cool: true, active: "day", eats: ["milkweed", "buckwheat", "white_sage", "spiders", "trapdoor_spider"], fact: "Daytime nectar-feeder whose females paralyze tarantulas as living hosts for their larvae." },
   { id: "harvester_ant", name: "Native Harvester Ant", sci: "Pogonomyrmex spp.", wiki: "Pogonomyrmex", emoji: "🐜", tier: 4, active: "day", eats: ["needlegrass", "buckwheat", "poppy", "white_sage"], fact: "Daytime seed-harvester required for Coast Horned Lizards to survive." },
   { id: "argentine_ant", name: "Argentine Ant", sci: "Linepithema humile", wiki: "Argentine_ant", emoji: "🐜", tier: 4, invasive: true, active: "both", eats: ["buckwheat", "toyon", "elderberry"], fact: "Invasive super-colony ant active day and night that wipes out native harvester ants." },
   { id: "beetles", name: "Beetles & Native Bees", sci: "Coleoptera / Apoidea", wiki: "Beetle", emoji: "🪲", tier: 4, active: "day", eats: ["oak", "sagebrush", "buckwheat", "sycamore", "willow", "white_sage", "black_sage", "monkeyflower", "poppy", "fuchsia"], fact: "Pollinate native wildflowers and sages while serving as core food for lizards, frogs, and birds." },
   { id: "snails", name: "Garden & Native Snails", sci: "Gastropoda", wiki: "Snail", emoji: "🐌", tier: 4, active: "night", eats: ["needlegrass", "mustard", "sycamore", "willow", "cottonwood"], fact: "Emerge on damp nights and winter rains, feeding Virginia opossums and newts." },
   { id: "spiders", name: "Tarantulas & Wolf Spiders", sci: "Aphonopelma / Lycosidae", wiki: "Tarantula", emoji: "🕷️", tier: 4, active: "night", eats: ["beetles", "harvester_ant"], fact: "Nocturnal ambush predators emerging from silk-lined burrows along dry slopes after dark." },
-
+  { id: "trapdoor_spider", name: "CA Trapdoor Spider", sci: "Bothriocyrtum californicum", wiki: "Bothriocyrtum_californicum", emoji: "🕷️", tier: 4, cool: true, active: "night", eats: ["beetles", "harvester_ant"], fact: "Builds a camouflaged hinged silk-and-soil trapdoor in clay banks, lunging out at night when insects trip its silk lines." },
   // TIER 5 — TREES & RIPARIAN PLANTS
   { id: "oak", name: "Coast Live Oak", sci: "Quercus agrifolia", wiki: "Quercus_agrifolia", emoji: "🌳", tier: 5, cool: true, active: "both", eats: [], fact: "Keystone evergreen oak of Riley's canyons; produces acorns and leaf litter supporting over 300 wildlife species." },
   { id: "sycamore", name: "Western Sycamore", sci: "Platanus racemosa", wiki: "Platanus_racemosa", emoji: "🌳", tier: 5, active: "both", eats: [], fact: "Gnarled riparian tree lining Riley's creek beds, providing nesting cavities for owls, woodpeckers, and bats." },
@@ -83,22 +86,22 @@ const SPECIES = [
   { id: "tree_tobacco", name: "Tree Tobacco", sci: "Nicotiana glauca", wiki: "Nicotiana_glauca", emoji: "🌿", tier: 5, invasive: true, active: "both", eats: [], fact: "Non-native South American shrub with yellow tubular flowers that invades disturbed canyon soils." },
   { id: "artichoke_thistle", name: "Artichoke Thistle", sci: "Cynara cardunculus", wiki: "Cynara_cardunculus", emoji: "🪻", tier: 5, invasive: true, active: "both", eats: [], fact: "Spiny invasive weed aggressively targeted by OC Parks restoration crews across Riley's grasslands." },
   // TIER 6 — DECOMPOSERS, FUNGI & MICROBES
-  { id: "vulture", name: "Turkey Vulture", sci: "Cathartes aura", wiki: "Turkey_vulture", emoji: "🦅", tier: 6, active: "day", eats: ["mule_deer", "coyote", "opossum", "cottontail"], fact: "Daytime soaring sanitation crew; locates carrion by smell and neutralizes pathogens in its stomach." },
+  { id: "vulture", name: "Turkey Vulture", sci: "Cathartes aura", wiki: "Turkey_vulture", emoji: "🦅", tier: 6, active: "day", eats: ["mule_deer", "coyote", "opossum", "cottontail", "skunk"], fact: "Daytime soaring sanitation crew; locates carrion by smell and neutralizes pathogens in its stomach." },
   { id: "earthworm", name: "Earthworms & Pillbugs", sci: "Lumbricina / Armadillidiidae", wiki: "Earthworm", emoji: "🪱", tier: 6, active: "night", eats: ["oak", "sycamore", "cottonwood", "willow", "needlegrass"], fact: "Shred fallen oak, sycamore, and cottonwood leaves into rich organic humus." },
   { id: "fungi", name: "Mycorrhizal Fungi", sci: "Fungi", wiki: "Mycorrhiza", emoji: "🍄", tier: 6, active: "both", eats: ["oak", "sycamore", "sagebrush", "walnut", "laurel_sumac"], fact: "Underground fungal networks break down dead wood and trade water and minerals with native plant roots." },
   { id: "bacteria", name: "Soil Bacteria & Microbes", sci: "Bacteria / Protozoa", wiki: "Soil_microbiology", emoji: "🦠", tier: 6, active: "both", eats: ["oak", "sycamore", "mustard", "arundo", "artichoke_thistle", "earthworm"], fact: "Microscopic decomposers converting organic matter back into plant-ready nitrogen." },
 
   // LEFT SIDE — ECTOPARASITES & PARASITOIDS
   { id: "tick", name: "W. Black-legged Tick", sci: "Ixodes pacificus", wiki: "Ixodes_pacificus", emoji: "🕷️", side: "left", active: "both", hosts: ["mule_deer", "coyote", "opossum", "fence_lizard", "humans"], fact: "External blood-feeding arachnid attaching to passing mammals, lizards, and hikers." },
-  { id: "fleas", name: "Fleas & Mites", sci: "Siphonaptera / Acari", wiki: "Flea", emoji: "🦟", side: "left", active: "both", hosts: ["opossum", "ground_squirrel", "cottontail", "bobcat", "gray_fox", "bat"], fact: "External parasites living in mammal fur and woodrat stick nests." },
+  { id: "fleas", name: "Fleas & Mites", sci: "Siphonaptera / Acari", wiki: "Flea", emoji: "🦟", side: "left", active: "both", hosts: ["opossum", "ground_squirrel", "cottontail", "bobcat", "gray_fox", "bat", "skunk"], fact: "External parasites living in mammal fur and woodrat stick nests." },
   { id: "mosquito", name: "Mosquitoes", sci: "Culicidae", wiki: "Mosquito", emoji: "🦟", side: "left", active: "night", hosts: ["mule_deer", "humans", "opossum", "quail", "hummingbird"], fact: "Most active at dusk and night near stagnant creek pockets; females require blood meals." },
-  { id: "cowbird", name: "Brown-headed Cowbird", sci: "Molothrus ater", wiki: "Brown-headed_cowbird", emoji: "🐦", side: "left", invasive: true, active: "day", hosts: ["quail", "gnatcatcher", "cactus_wren"], fact: "Daytime brood parasite that lays eggs in native songbird nests (including endangered gnatcatchers) so host parents raise its chicks." },
+  { id: "cowbird", name: "Brown-headed Cowbird", sci: "Molothrus ater", wiki: "Brown-headed_cowbird", emoji: "🐦", side: "left", invasive: true, active: "day", hosts: ["quail", "gnatcatcher", "cactus_wren"], fact: "Daytime brood parasite that lays eggs in native songbird nests (including threatened gnatcatchers) so host parents raise its chicks." },
 
   // RIGHT SIDE — ENDOPARASITES & PARASITIC PLANTS
   { id: "mistletoe", name: "Oak Mistletoe", sci: "Phoradendron villosum", wiki: "Phoradendron_leucarpum", emoji: "🌿", side: "right", active: "both", hosts: ["oak", "sycamore", "cottonwood"], fact: "Hemiparasitic plant in oak and sycamore branches tapping tree sap for water while producing bird berries." },
   { id: "dodder", name: "California Dodder", sci: "Cuscuta californica", wiki: "Cuscuta_californica", emoji: "🧶", side: "right", active: "both", hosts: ["sagebrush", "buckwheat", "laurel_sumac", "lemonade_berry"], fact: "Rootless orange 'witch's hair' vine that wraps around shrubs and siphons nutrients." },
   { id: "toxoplasma", name: "Toxoplasma gondii", sci: "Toxoplasma gondii", wiki: "Toxoplasma_gondii", emoji: "🦠", side: "right", invasive: true, active: "both", hosts: ["bobcat", "mountain_lion", "woodrat", "opossum"], fact: "Single-celled parasite spread through feline feces that alters rodent behavior." },
-  { id: "tapeworm", name: "Tapeworms & Roundworms", sci: "Cestoda / Nematoda", wiki: "Cestoda", emoji: "🪱", side: "right", active: "both", hosts: ["coyote", "bobcat", "mountain_lion", "raccoon", "cottontail"], fact: "Internal intestinal parasites transmitted up the food chain when predators eat prey." }
+  { id: "tapeworm", name: "Tapeworms & Roundworms", sci: "Cestoda / Nematoda", wiki: "Cestoda", emoji: "🪱", side: "right", active: "both", hosts: ["coyote", "bobcat", "mountain_lion", "raccoon", "cottontail", "skunk"], fact: "Internal intestinal parasites transmitted up the food chain when predators eat prey." }
 ];
 const speciesMap = new Map(SPECIES.map(s => [s.id, s]));
 let selectedId = null;
@@ -106,6 +109,8 @@ let currentFilter = "all";
 
 function init() {
   const tiersContainer = document.getElementById("tiers-container");
+  if (!tiersContainer) return;
+
   TIERS.forEach(t => {
     const box = document.createElement("section");
     box.className = "tier-box";
@@ -115,12 +120,14 @@ function init() {
 
   SPECIES.forEach(sp => {
     const card = createCard(sp);
-    if (sp.side === "left") document.getElementById("left-parasites").appendChild(card);
-    else if (sp.side === "right") document.getElementById("right-parasites").appendChild(card);
-    else document.getElementById(`tier-row-${sp.tier}`).appendChild(card);
+    if (sp.side === "left") document.getElementById("left-parasites")?.appendChild(card);
+    else if (sp.side === "right") document.getElementById("right-parasites")?.appendChild(card);
+    else document.getElementById(`tier-row-${sp.tier}`)?.appendChild(card);
     fetchWikiThumb(sp);
   });
 
+  setupControls();
+  applyFilter();
   window.addEventListener("resize", drawLines);
   setTimeout(drawLines, 150);
 }
@@ -140,7 +147,7 @@ function createCard(sp) {
 async function fetchWikiThumb(sp) {
   if (!sp.wiki) return;
   try {
-    const api = "https://" + "en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=thumbnail&pithumbsize=200&redirects=1&origin=*&titles=" + encodeURIComponent(sp.wiki);
+    const api = "https://wikipedia.org" + encodeURIComponent(sp.wiki);
     const res = await fetch(api);
     if (!res.ok) return;
     const data = await res.json();
@@ -162,8 +169,8 @@ async function fetchWikiThumb(sp) {
 function getRelations(id) {
   const sp = speciesMap.get(id);
   const predators = [];
-  const prey = sp.eats ? [...sp.eats] : [];
-  const parasiteLinks = sp.hosts ? [...sp.hosts] : [];
+  const prey = sp && sp.eats ? [...sp.eats] : [];
+  const parasiteLinks = sp && sp.hosts ? [...sp.hosts] : [];
   SPECIES.forEach(other => {
     if (other.eats && other.eats.includes(id)) predators.push(other.id);
     if (other.hosts && other.hosts.includes(id)) parasiteLinks.push(other.id);
@@ -193,12 +200,17 @@ function selectSpecies(id) {
 
 function clearSelection() {
   selectedId = null;
-  document.querySelectorAll(".node-card").forEach(c => c.classList.remove("selected", "rel-predator", "rel-prey", "rel-parasite", "dimmed"));
-  document.getElementById("info-panel").classList.remove("open");
+  document.querySelectorAll(".node-card").forEach(c => {
+    c.classList.remove("selected", "rel-predator", "rel-prey", "rel-parasite", "dimmed");
+  });
+  document.getElementById("info-panel")?.classList.remove("open");
   applyFilter();
 }
 
 function updateInfoPanel(sp, predators = [], prey = [], parasiteLinks = []) {
+  const panel = document.getElementById("info-panel");
+  if (!panel || !sp) return;
+
   document.getElementById("panel-img").innerHTML = sp.imgUrl ? `<img src="${sp.imgUrl}" alt="${sp.name}" />` : sp.emoji;
   document.getElementById("panel-name").textContent = sp.name;
   document.getElementById("panel-sci").textContent = sp.sci;
@@ -208,23 +220,27 @@ function updateInfoPanel(sp, predators = [], prey = [], parasiteLinks = []) {
   document.getElementById("panel-fact").textContent = sp.fact;
 
   const wikiLink = document.getElementById("panel-wiki");
-  if (sp.wiki) {
-    wikiLink.href = "https://" + "en.wikipedia.org/wiki/" + encodeURIComponent(sp.wiki);
-    wikiLink.style.display = "inline-block";
-  } else {
-    wikiLink.style.display = "none";
+  if (wikiLink) {
+    if (sp.wiki) {
+      wikiLink.href = "https://wikipedia.org" + encodeURIComponent(sp.wiki);
+      wikiLink.style.display = "inline-block";
+    } else {
+      wikiLink.style.display = "none";
+    }
   }
 
   const names = ids => ids.map(i => speciesMap.get(i)?.name).filter(Boolean).join(", ") || "None listed";
   document.getElementById("panel-links").innerHTML = sp.side
     ? `<div><strong style="color:#d8b4fe;">Hosts:</strong> ${names(parasiteLinks)}</div>`
     : `<div><strong style="color:#fda4af;">Eaten by:</strong> ${names(predators)}</div><div><strong style="color:#6ee7b7;">Eats / Pollinates:</strong> ${names(prey)}</div>${parasiteLinks.length ? `<div><strong style="color:#d8b4fe;">Parasites:</strong> ${names(parasiteLinks)}</div>` : ""}`;
-  document.getElementById("info-panel").classList.add("open");
+  panel.classList.add("open");
 }
 
 function drawLines() {
   const svg = document.getElementById("lines-svg");
-  const wrapRect = document.getElementById("web-wrapper").getBoundingClientRect();
+  const wrapper = document.getElementById("web-wrapper");
+  if (!svg || !wrapper) return;
+  const wrapRect = wrapper.getBoundingClientRect();
   svg.innerHTML = "";
   if (!selectedId) return;
 
@@ -234,7 +250,7 @@ function drawLines() {
   const x1 = r1.left - wrapRect.left + r1.width / 2;
   const y1 = r1.top - wrapRect.top + r1.height / 2;
   const { predators, prey, parasiteLinks } = getRelations(selectedId);
-  const svgNS = "http://" + "www.w3.org/2000/svg";
+  const svgNS = "http://w3.org";
 
   const connect = (ids, color, dashed) => {
     ids.forEach(tid => {
@@ -259,9 +275,13 @@ function drawLines() {
 }
 
 function applyFilter() {
-  const q = document.getElementById("search-input").value.toLowerCase().trim();
+  const searchInput = document.getElementById("search-input");
+  const q = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  let activeCount = 0;
+
   document.querySelectorAll(".node-card").forEach(card => {
     const sp = speciesMap.get(card.dataset.id);
+    if (!sp) return;
     const matchSearch = !q || sp.name.toLowerCase().includes(q) || sp.sci.toLowerCase().includes(q);
     let matchBtn = true;
     if (currentFilter === "cool") matchBtn = !!sp.cool;
@@ -270,22 +290,47 @@ function applyFilter() {
     else if (currentFilter === "night") matchBtn = sp.active === "night" || sp.active === "both";
 
     card.style.display = matchSearch ? "" : "none";
+    if (matchSearch && matchBtn) activeCount++;
     if (!selectedId) card.classList.toggle("dimmed", !matchBtn);
   });
+
+  const subtitle = document.querySelector("header p");
+  if (subtitle) {
+    subtitle.textContent = `Coto de Caza, CA • Showing ${activeCount} of ${SPECIES.length} organisms • Click any card to trace food web`;
+  }
   drawLines();
 }
 
-document.getElementById("search-input").addEventListener("input", applyFilter);
-document.getElementById("btn-reset").addEventListener("click", clearSelection);
-document.getElementById("close-panel").addEventListener("click", clearSelection);
+function setupControls() {
+  document.getElementById("search-input")?.addEventListener("input", applyFilter);
+  document.getElementById("btn-reset")?.addEventListener("click", clearSelection);
+  document.getElementById("close-panel")?.addEventListener("click", clearSelection);
 
-["all", "day", "night", "cool", "invasive"].forEach(type => {
-  document.getElementById("btn-" + type).addEventListener("click", () => {
-    currentFilter = type;
-    document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active", "active-day", "active-night", "active-cool", "active-invasive"));
-    document.getElementById("btn-" + type).classList.add(type === "all" ? "active" : "active-" + type);
-    selectedId ? clearSelection() : applyFilter();
+  const filterButtons = [
+    { id: "btn-all", type: "all", activeClass: "active" },
+    { id: "btn-day", type: "day", activeClass: "active-day" },
+    { id: "btn-night", type: "night", activeClass: "active-night" },
+    { id: "btn-cool", type: "cool", activeClass: "active-cool" },
+    { id: "btn-invasive", type: "invasive", activeClass: "active-invasive" }
+  ];
+
+  filterButtons.forEach(item => {
+    const btn = document.getElementById(item.id);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      currentFilter = item.type;
+      filterButtons.forEach(other => {
+        document.getElementById(other.id)?.classList.remove("active", "active-day", "active-night", "active-cool", "active-invasive");
+      });
+      btn.classList.add(item.activeClass);
+      if (selectedId) clearSelection();
+      else applyFilter();
+    });
   });
-});
+}
 
-init();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
