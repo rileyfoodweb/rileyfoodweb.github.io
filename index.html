@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas F. Riley Wilderness Park — Food Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Thomas F. Riley Wilderness Park — Ecosystem Food Web</h1>
+    <p>Coto de Caza, CA • Click any organism to trace predators, prey, hosts & parasites</p>
+  </div>
+  <div class="controls">
+    <input type="search" id="search-input" placeholder="Search species..." />
+    <button id="btn-all" class="active">All Species</button>
+    <button id="btn-cool">★ Standout</button>
+    <button id="btn-invasive">⚠ Invasive</button>
+    <button id="btn-reset">Clear</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span><i class="dot" style="background: #38bdf8;"></i> Selected</span>
+  <span><i class="dot" style="background: #f43f5e;"></i> Predator (Eaten By)</span>
+  <span><i class="dot" style="background: #10b981;"></i> Food (Eats / Pollinates)</span>
+  <span><i class="dot" style="background: #a855f7;"></i> Host / Parasite</span>
+  <span><i class="dot" style="background: #ef4444;"></i> Invasive</span>
+  <span><i class="dot" style="background: #f59e0b;"></i> Standout</span>
+</div>
+
+<main class="web-wrapper" id="web-wrapper">
+  <svg id="lines-svg"></svg>
+  <div class="grid-layout">
+    <aside class="side-column">
+      <div class="side-title">Ectoparasites & Parasitoids</div>
+      <div class="side-sub">External & nest parasites</div>
+      <div class="side-list" id="left-parasites"></div>
+    </aside>
+
+    <section class="tiers-column" id="tiers-container"></section>
+
+    <aside class="side-column">
+      <div class="side-title">Endoparasites & Parasitic Flora</div>
+      <div class="side-sub">Internal & plant parasites</div>
+      <div class="side-list" id="right-parasites"></div>
+    </aside>
+  </div>
+</main>
+
+<div id="info-panel">
+  <button class="close-btn" id="close-panel">✕</button>
+  <div class="panel-top">
+    <div class="panel-img" id="panel-img"></div>
+    <div>
+      <h3 id="panel-name" style="font-size:1rem;"></h3>
+      <div id="panel-sci" style="font-size:0.78rem;font-style:italic;color:#94a3b8;"></div>
+      <div id="panel-badges" class="badges" style="justify-content:flex-start;"></div>
+    </div>
+  </div>
+  <p class="panel-fact" id="panel-fact"></p>
+  <div class="panel-links" id="panel-links"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
